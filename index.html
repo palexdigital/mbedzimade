@@ -1,0 +1,2739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mbedzi Made | Move With Confidence. Wear Mbedzi Made.</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       1. CSS VARIABLES & RESET
+       ========================================================================== */
+    :root {
+      --bg-primary: #ffffff;
+      --bg-secondary: #f5f5f5;
+      --bg-card: #ededed;
+      --bg-dark: #111111;
+      --text-primary: #141414;
+      --text-secondary: #595959;
+      --text-muted: #8a8a8a;
+      --text-inverse: #ffffff;
+      --border-light: #e6e6e6;
+      --border-dark: #141414;
+      --accent-navy: #333a4e;
+      --accent-sand: #d4cdc0;
+      --accent-sage: #a2ab96;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --header-height: 58px;
+      --announcement-height: 30px;
+      --transition-fast: 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      --transition-smooth: 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--text-primary);
+      background-color: var(--bg-primary);
+      line-height: 1.4;
+      overflow-x: hidden;
+    }
+
+    img, video {
+      display: block;
+      max-width: 100%;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      outline: none;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    ul, ol {
+      list-style: none;
+    }
+
+    /* Fallback media styling if local file hasn't been dropped in yet */
+    .media-fallback {
+      background: linear-gradient(135deg, #eceae6 0%, #dcd9d2 100%);
+      position: relative;
+    }
+
+    /* ==========================================================================
+       2. TOP ANNOUNCEMENT TICKER
+       ========================================================================== */
+    .announcement-bar {
+      background-color: var(--bg-dark);
+      color: var(--text-inverse);
+      height: var(--announcement-height);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      font-size: 9.5px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      position: relative;
+      z-index: 1001;
+    }
+
+    .announcement-track {
+      display: flex;
+      white-space: nowrap;
+      animation: marqueeScroll 32s linear infinite;
+    }
+
+    .announcement-bar:hover .announcement-track {
+      animation-play-state: paused;
+    }
+
+    .announcement-item {
+      padding: 0 42px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ==========================================================================
+       3. HEADER & NAVIGATION
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-light);
+      height: var(--header-height);
+      transition: box-shadow var(--transition-fast);
+    }
+
+    .header-inner {
+      max-width: 1600px;
+      margin: 0 auto;
+      height: 100%;
+      padding: 0 28px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      width: 32px;
+      height: 32px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-link {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      position: relative;
+      padding: 6px 0;
+      transition: color var(--transition-fast);
+      white-space: nowrap;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 2px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background-color: var(--text-primary);
+      transition: width var(--transition-fast);
+    }
+
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+
+    .nav-link.sale-link {
+      color: #6b2424;
+    }
+
+    .header-logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .header-logo img {
+      height: 24px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .header-logo-text {
+      font-family: var(--font-serif);
+      font-size: 27px;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      color: var(--text-primary);
+      line-height: 1;
+      display: none;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 14px;
+    }
+
+    .social-icons-header {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-primary);
+      transition: opacity var(--transition-fast);
+      position: relative;
+    }
+
+    .icon-btn:hover {
+      opacity: 0.6;
+    }
+
+    .icon-btn svg {
+      width: 14px;
+      height: 14px;
+      stroke-width: 1.6;
+    }
+
+    .cart-badge {
+      position: absolute;
+      top: -6px;
+      right: -7px;
+      background: var(--bg-dark);
+      color: var(--text-inverse);
+      font-size: 8.5px;
+      font-weight: 600;
+      min-width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 3px;
+    }
+
+    .header-search-form {
+      display: flex;
+      align-items: center;
+      border: 1px solid #d6d6d6;
+      background: #fafafa;
+      height: 28px;
+      padding: 0 8px;
+      width: 165px;
+      transition: border-color var(--transition-fast), width var(--transition-fast);
+    }
+
+    .header-search-form:focus-within {
+      border-color: var(--text-primary);
+      background: #ffffff;
+      width: 195px;
+    }
+
+    .header-search-input {
+      width: 100%;
+      font-size: 10.5px;
+      color: var(--text-primary);
+      letter-spacing: 0.02em;
+    }
+
+    .header-search-input::placeholder {
+      color: var(--text-muted);
+      font-size: 10px;
+    }
+
+    /* ==========================================================================
+       4. HERO SPLIT BANNER (MATCHING REFERENCE SCREENSHOT)
+       ========================================================================== */
+    .hero-split {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      width: 100%;
+      height: clamp(500px, 68vh, 760px);
+      background-color: #e9e8e6;
+      overflow: hidden;
+    }
+
+    .hero-panel {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .hero-panel img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      transition: transform 0.9s ease;
+    }
+
+    .hero-split:hover .hero-panel img {
+      transform: scale(1.015);
+    }
+
+    .hero-center-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      pointer-events: none;
+      z-index: 5;
+      padding: 24px;
+    }
+
+    .hero-title {
+      font-size: clamp(28px, 3.3vw, 44px);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      text-shadow: 0 1px 18px rgba(255, 255, 255, 0.55);
+      margin-bottom: 18px;
+    }
+
+    .hero-cta-link {
+      pointer-events: auto;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      padding-bottom: 4px;
+      border-bottom: 1.5px solid var(--text-primary);
+      transition: opacity var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .hero-cta-link:hover {
+      opacity: 0.7;
+      transform: translateY(-1px);
+    }
+
+    /* ==========================================================================
+       5. EDITORIAL INTRO & PRODUCT CAROUSEL ("THE ACTIVE LIFESTYLE EDIT")
+       ========================================================================== */
+    .edit-section {
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 58px 28px 64px;
+    }
+
+    .edit-header {
+      text-align: center;
+      max-width: 560px;
+      margin: 0 auto 30px;
+    }
+
+    .edit-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    .edit-subtitle {
+      font-size: 9.5px;
+      font-weight: 500;
+      line-height: 1.65;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .carousel-controls-row {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .carousel-arrow {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid #dcdcdc;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-primary);
+      background: #ffffff;
+      transition: all var(--transition-fast);
+    }
+
+    .carousel-arrow:hover:not(:disabled) {
+      border-color: var(--text-primary);
+      background: var(--text-primary);
+      color: #ffffff;
+    }
+
+    .carousel-arrow:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    .product-carousel-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 16px;
+    }
+
+    .product-card {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-img-wrap {
+      position: relative;
+      aspect-ratio: 3 / 4.15;
+      background-color: var(--bg-card);
+      overflow: hidden;
+      margin-bottom: 11px;
+      cursor: pointer;
+    }
+
+    .product-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      transition: transform 0.55s ease;
+    }
+
+    .product-card:hover .product-img-wrap img {
+      transform: scale(1.04);
+    }
+
+    .quick-add-overlay {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      right: 8px;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--text-primary);
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 8px 10px;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: all var(--transition-fast);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .product-img-wrap:hover .quick-add-overlay {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .product-fabric-tag {
+      font-size: 8px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .product-name {
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      line-height: 1.35;
+      margin-bottom: 3px;
+      cursor: pointer;
+    }
+
+    .product-name:hover {
+      text-decoration: underline;
+    }
+
+    .product-price {
+      font-size: 9.5px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .product-swatches {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .swatch-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.18);
+      position: relative;
+      transition: transform var(--transition-fast);
+    }
+
+    .swatch-dot.active {
+      outline: 1px solid var(--text-primary);
+      outline-offset: 2px;
+    }
+
+    .swatch-dot:hover {
+      transform: scale(1.15);
+    }
+
+    /* ==========================================================================
+       6. 4-COLUMN EDITORIAL FEATURE BAND ("SHOP NEW ROMPERS" / "SHOP NEW LOUNGE")
+       ========================================================================== */
+    .editorial-band {
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 0 28px 54px;
+    }
+
+    .editorial-grid {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr 0.85fr 1.15fr;
+      background-color: #d6d6d6;
+      min-height: 440px;
+    }
+
+    .editorial-text-col {
+      background-color: #d7d7d7;
+      padding: 26px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+    }
+
+    .editorial-top-link {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      padding-bottom: 3px;
+      border-bottom: 1px solid var(--text-primary);
+      transition: opacity var(--transition-fast);
+    }
+
+    .editorial-top-link:hover {
+      opacity: 0.65;
+    }
+
+    .editorial-mid-figure {
+      width: 68%;
+      max-width: 155px;
+      margin: 14px auto;
+      aspect-ratio: 3 / 4.6;
+      overflow: hidden;
+    }
+
+    .editorial-mid-figure img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .editorial-caption {
+      font-size: 9px;
+      font-weight: 500;
+      line-height: 1.5;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      max-width: 175px;
+    }
+
+    .editorial-photo-col {
+      position: relative;
+      overflow: hidden;
+      background-color: #cecece;
+      cursor: pointer;
+    }
+
+    .editorial-photo-col img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      transition: transform 0.7s ease;
+    }
+
+    .editorial-photo-col:hover img {
+      transform: scale(1.03);
+    }
+
+    /* ==========================================================================
+       7. "WHAT ARE YOU LOOKING FOR?" 2x2 CATEGORY GRID
+       ========================================================================== */
+    .category-section {
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 10px 28px 72px;
+    }
+
+    .category-section-label {
+      text-align: center;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      margin-bottom: 28px;
+    }
+
+    .category-grid-2x2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .category-tile {
+      position: relative;
+      aspect-ratio: 16 / 10.6;
+      background-color: #dcdcdc;
+      overflow: hidden;
+      cursor: pointer;
+      display: block;
+    }
+
+    .category-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transition: transform 0.65s ease;
+    }
+
+    .category-tile:hover img {
+      transform: scale(1.035);
+    }
+
+    .category-tile-label {
+      position: absolute;
+      left: 22px;
+      bottom: 18px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(4px);
+      padding: 5px 10px;
+    }
+
+    /* ==========================================================================
+       8. STUDIO VIDEO & COMMUNITY SPOTLIGHT STRIP (SUPPORTS LOCAL MP4)
+       ========================================================================== */
+    .studio-preview-strip {
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 0 28px 76px;
+    }
+
+    .studio-strip-box {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      background-color: #f6f5f3;
+      border: 1px solid var(--border-light);
+    }
+
+    .studio-video-wrap {
+      position: relative;
+      aspect-ratio: 16 / 9.5;
+      background-color: #e3e0da;
+      overflow: hidden;
+    }
+
+    .studio-video-wrap video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .studio-strip-copy {
+      padding: 44px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .eyebrow-label {
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    .section-heading-lg {
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+
+    .section-body-copy {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin-bottom: 24px;
+      max-width: 440px;
+    }
+
+    .btn-outline-dark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 26px;
+      border: 1px solid var(--text-primary);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      background: transparent;
+      transition: all var(--transition-fast);
+    }
+
+    .btn-outline-dark:hover {
+      background: var(--text-primary);
+      color: var(--text-inverse);
+    }
+
+    .btn-solid-dark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 28px;
+      border: 1px solid var(--text-primary);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-inverse);
+      background: var(--text-primary);
+      transition: all var(--transition-fast);
+    }
+
+    .btn-solid-dark:hover {
+      background: #2e2e2e;
+    }
+
+    /* ==========================================================================
+       9. MULTI-PAGE ROUTER VIEWS (SHOP, ABOUT, STUDIO IVL, BLOG, PDP, CONTACT)
+       ========================================================================== */
+    .page-view {
+      display: none;
+      animation: fadeView 0.25s ease;
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
+    @keyframes fadeView {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .subpage-container {
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 44px 28px 80px;
+    }
+
+    .subpage-banner {
+      background-color: #f4f3f1;
+      padding: 48px 28px;
+      text-align: center;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .subpage-banner h1 {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .subpage-banner p {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      max-width: 580px;
+      margin: 0 auto;
+      line-height: 1.65;
+    }
+
+    /* Catalog Toolbar & Filter Pills */
+    .catalog-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 24px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-pill {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 7px 14px;
+      border: 1px solid var(--border-light);
+      color: var(--text-secondary);
+      transition: all var(--transition-fast);
+    }
+
+    .filter-pill:hover,
+    .filter-pill.active {
+      border-color: var(--text-primary);
+      background-color: var(--text-primary);
+      color: var(--text-inverse);
+    }
+
+    .sort-select {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: 1px solid var(--border-light);
+      padding: 7px 12px;
+      background-color: #ffffff;
+      cursor: pointer;
+    }
+
+    .catalog-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px 18px;
+    }
+
+    /* Product Detail Page */
+    .pdp-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 54px;
+      align-items: start;
+    }
+
+    .pdp-gallery {
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 14px;
+    }
+
+    .pdp-thumbs {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .pdp-thumb {
+      aspect-ratio: 3 / 4;
+      background: var(--bg-card);
+      border: 1px solid transparent;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .pdp-thumb.active {
+      border-color: var(--text-primary);
+    }
+
+    .pdp-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .pdp-main-img {
+      aspect-ratio: 3 / 4;
+      background: var(--bg-card);
+      overflow: hidden;
+    }
+
+    .pdp-main-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .pdp-info {
+      position: sticky;
+      top: 84px;
+    }
+
+    .size-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      margin: 12px 0 22px;
+    }
+
+    .size-btn {
+      height: 38px;
+      border: 1px solid var(--border-light);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      transition: all var(--transition-fast);
+    }
+
+    .size-btn:hover,
+    .size-btn.active {
+      border-color: var(--text-primary);
+      background: var(--text-primary);
+      color: var(--text-inverse);
+    }
+
+    /* Accordion */
+    .accordion-item {
+      border-top: 1px solid var(--border-light);
+    }
+
+    .accordion-item:last-child {
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .accordion-header {
+      width: 100%;
+      padding: 15px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .accordion-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    .accordion-item.open .accordion-body {
+      max-height: 220px;
+      padding-bottom: 16px;
+    }
+
+    /* About / Studio / Blog / Contact Grids */
+    .two-col-feature {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+      margin-bottom: 64px;
+    }
+
+    .two-col-feature img {
+      width: 100%;
+      aspect-ratio: 4 / 4.4;
+      object-fit: cover;
+    }
+
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .blog-card {
+      border: 1px solid var(--border-light);
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .blog-card img {
+      aspect-ratio: 16 / 11;
+      width: 100%;
+      object-fit: cover;
+    }
+
+    .blog-card-body {
+      padding: 22px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      border: 1px solid #d4d4d4;
+      padding: 11px 13px;
+      font-size: 12.5px;
+      background: #ffffff;
+      transition: border-color var(--transition-fast);
+    }
+
+    .form-control:focus {
+      border-color: var(--text-primary);
+    }
+
+    .form-feedback {
+      font-size: 11.5px;
+      margin-top: 10px;
+      display: none;
+    }
+
+    .form-feedback.error {
+      display: block;
+      color: #a62626;
+    }
+
+    .form-feedback.success {
+      display: block;
+      color: #1f5c32;
+    }
+
+    /* ==========================================================================
+       10. DRAWERS, MODALS & MOBILE MENU
+       ========================================================================== */
+    .backdrop-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.42);
+      z-index: 1200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--transition-smooth);
+    }
+
+    .backdrop-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .slide-drawer {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      width: 100%;
+      max-width: 410px;
+      background: #ffffff;
+      z-index: 1300;
+      display: flex;
+      flex-direction: column;
+      transition: transform var(--transition-smooth);
+      box-shadow: -8px 0 30px rgba(0, 0, 0, 0.08);
+    }
+
+    .slide-drawer.right {
+      right: 0;
+      transform: translateX(100%);
+    }
+
+    .slide-drawer.left {
+      left: 0;
+      transform: translateX(-100%);
+      box-shadow: 8px 0 30px rgba(0, 0, 0, 0.08);
+    }
+
+    .slide-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .drawer-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 22px 24px;
+    }
+
+    .drawer-footer {
+      padding: 20px 24px;
+      border-top: 1px solid var(--border-light);
+      background: #fafafa;
+    }
+
+    .cart-item-row {
+      display: grid;
+      grid-template-columns: 68px 1fr;
+      gap: 14px;
+      padding-bottom: 18px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .cart-item-row img {
+      width: 68px;
+      height: 90px;
+      object-fit: cover;
+      background: var(--bg-card);
+    }
+
+    .qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border-light);
+      height: 26px;
+    }
+
+    .qty-stepper button {
+      width: 24px;
+      height: 100%;
+      font-size: 12px;
+    }
+
+    .qty-stepper span {
+      padding: 0 8px;
+      font-size: 11px;
+    }
+
+    /* ==========================================================================
+       11. FOOTER & MANDATORY CREDIT
+       ========================================================================== */
+    .site-footer {
+      background-color: #fafafa;
+      border-top: 1px solid var(--border-light);
+      color: var(--text-primary);
+    }
+
+    .footer-main {
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 60px 28px 48px;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 40px;
+    }
+
+    .footer-heading {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .footer-desc {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      margin-bottom: 18px;
+      max-width: 340px;
+    }
+
+    .newsletter-form {
+      display: flex;
+      border: 1px solid var(--text-primary);
+      max-width: 340px;
+      background: #ffffff;
+    }
+
+    .newsletter-form input {
+      flex: 1;
+      padding: 10px 12px;
+      font-size: 11.5px;
+    }
+
+    .newsletter-form button {
+      padding: 0 16px;
+      background: var(--text-primary);
+      color: var(--text-inverse);
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .footer-links li {
+      margin-bottom: 10px;
+    }
+
+    .footer-links a {
+      font-size: 11px;
+      color: var(--text-secondary);
+      letter-spacing: 0.04em;
+      transition: color var(--transition-fast);
+    }
+
+    .footer-links a:hover {
+      color: var(--text-primary);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border-light);
+      padding: 20px 28px;
+      max-width: 1520px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      font-size: 10.5px;
+      color: var(--text-muted);
+    }
+
+    .footer-credit-bar {
+      border-top: 1px solid var(--border-light);
+      background-color: #f3f3f3;
+      padding: 14px 28px;
+      text-align: center;
+    }
+
+    .footer-credit-link {
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      color: var(--text-secondary);
+      transition: color var(--transition-fast);
+      display: inline-block;
+    }
+
+    .footer-credit-link:hover {
+      color: var(--text-primary);
+      text-decoration: underline;
+    }
+
+    /* ==========================================================================
+       12. RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 1180px) {
+      .product-carousel-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px 14px;
+      }
+
+      .editorial-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .catalog-grid-4 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 960px) {
+      .nav-left .nav-link {
+        display: none;
+      }
+
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+
+      .social-icons-header {
+        display: none;
+      }
+
+      .header-search-form {
+        width: 135px;
+      }
+
+      .hero-split {
+        height: 520px;
+      }
+
+      .studio-strip-box,
+      .two-col-feature,
+      .pdp-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .footer-main {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .header-inner {
+        padding: 0 16px;
+      }
+
+      .header-search-form {
+        display: none;
+      }
+
+      .hero-split {
+        grid-template-columns: 1fr;
+        height: 560px;
+      }
+
+      .hero-panel:nth-child(2) {
+        display: none;
+      }
+
+      .hero-title {
+        font-size: 30px;
+      }
+
+      .edit-section,
+      .editorial-band,
+      .category-section,
+      .studio-preview-strip,
+      .subpage-container {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+
+      .product-carousel-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .editorial-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .category-grid-2x2 {
+        grid-template-columns: 1fr;
+      }
+
+      .catalog-grid-4,
+      .blog-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+
+      .footer-main {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       ANNOUNCEMENT TICKER BAR
+       ======================================================================== -->
+  <div class="announcement-bar" role="region" aria-label="Promotions">
+    <div class="announcement-track">
+      <span class="announcement-item">MBEDZI MADE — ACTIVEWEAR &amp; ATHLEISURE SETS FOR MEN &amp; WOMEN (ZAR)</span>
+      <span class="announcement-item">MBEDZI MADE — ACTIVEWEAR &amp; ATHLEISURE SETS FOR MEN &amp; WOMEN (ZAR)</span>
+      <span class="announcement-item">MBEDZI MADE — ACTIVEWEAR &amp; ATHLEISURE SETS FOR MEN &amp; WOMEN (ZAR)</span>
+      <span class="announcement-item">MBEDZI MADE — ACTIVEWEAR &amp; ATHLEISURE SETS FOR MEN &amp; WOMEN (ZAR)</span>
+      <span class="announcement-item">MBEDZI MADE — ACTIVEWEAR &amp; ATHLEISURE SETS FOR MEN &amp; WOMEN (ZAR)</span>
+      <span class="announcement-item">MBEDZI MADE — ACTIVEWEAR &amp; ATHLEISURE SETS FOR MEN &amp; WOMEN (ZAR)</span>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       STICKY HEADER & NAVIGATION
+       ======================================================================== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <!-- Left Navigation -->
+      <nav class="nav-left" aria-label="Primary Navigation">
+        <button class="mobile-menu-btn" id="openMobileMenu" aria-label="Open menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <line x1="3" y1="7" x2="21" y2="7"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="17" x2="21" y2="17"></line>
+          </svg>
+        </button>
+        <a href="#new-arrivals" class="nav-link" data-route="new-arrivals">NEW ARRIVALS</a>
+        <a href="#shop" class="nav-link" data-route="shop">SHOP</a>
+        <a href="#sale" class="nav-link sale-link" data-route="sale">SALE</a>
+        <a href="#about" class="nav-link" data-route="about">ABOUT</a>
+        <a href="#studio" class="nav-link" data-route="studio">STUDIO IVL</a>
+        <a href="#blog" class="nav-link" data-route="blog">BLOG</a>
+      </nav>
+
+      <!-- Center Brand Logo -->
+      <a href="#home" class="header-logo" data-route="home" aria-label="Mbedzi Made Home">
+        <img src="logo.png" alt="Mbedzi Made" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+        <span class="header-logo-text">mbedzi made</span>
+      </a>
+
+      <!-- Right Socials, Account, Cart & Search -->
+      <div class="nav-right">
+        <div class="social-icons-header">
+          <a href="#studio" data-route="studio" class="icon-btn" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <rect x="2" y="2" width="20" height="20" rx="5"></rect>
+              <circle cx="12" cy="12" r="4"></circle>
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
+            </svg>
+          </a>
+          <a href="#studio" data-route="studio" class="icon-btn" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+            </svg>
+          </a>
+          <a href="#blog" data-route="blog" class="icon-btn" aria-label="Pinterest">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M8 20l4-9"></path>
+              <path d="M10.7 14c.437 1.263 1.43 2 2.55 2c2.071 0 3.75-1.554 3.75-4a5 5 0 1 0-9.7 1.7"></path>
+            </svg>
+          </a>
+          <a href="#studio" data-route="studio" class="icon-btn" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <rect x="2" y="5" width="20" height="14" rx="4"></rect>
+              <polygon points="10 9 15 12 10 15 10 9" fill="currentColor" stroke="none"></polygon>
+            </svg>
+          </a>
+        </div>
+
+        <button class="icon-btn" id="openAccountDrawer" aria-label="Account">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <circle cx="12" cy="8" r="4"></circle>
+            <path d="M4 20c1.8-3.8 5-5.5 8-5.5s6.2 1.7 8 5.5"></path>
+          </svg>
+        </button>
+
+        <button class="icon-btn" id="openCartDrawer" aria-label="Shopping Bag">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M6 7h12l1 13H5L6 7z"></path>
+            <path d="M9 7V5a3 3 0 0 1 6 0v2"></path>
+          </svg>
+          <span class="cart-badge" id="cartCountBadge">2</span>
+        </button>
+
+        <form class="header-search-form" id="headerSearchForm" role="search">
+          <input type="search" class="header-search-input" id="headerSearchInput" placeholder="Search Mbedzi Made" aria-label="Search Mbedzi Made" />
+          <button type="submit" class="icon-btn" aria-label="Submit search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+            </svg>
+          </button>
+        </form>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       MAIN CONTENT AREA (MULTI-VIEW SPA ROUTER)
+       ======================================================================== -->
+  <main id="appMain">
+
+    <!-- ======================================================================
+         VIEW 1: HOMEPAGE (EXACT SCREENSHOT RECREATION)
+         ====================================================================== -->
+    <div id="view-home" class="page-view active">
+      <!-- Hero Split Section -->
+      <section class="hero-split" aria-label="Featured Collection">
+        <div class="hero-panel">
+          <img src="images01.jpg" alt="Mbedzi Made activewear model in active set" onerror="this.parentElement.classList.add('media-fallback')" />
+        </div>
+        <div class="hero-panel">
+          <img src="images02.jpg" alt="Mbedzi Made activewear sets and pieces" onerror="this.parentElement.classList.add('media-fallback')" />
+        </div>
+        <div class="hero-center-overlay">
+          <h1 class="hero-title">MOVE WITH CONFIDENCE.<br />WEAR MBEDZI MADE.</h1>
+          <a href="#new-arrivals" data-route="new-arrivals" class="hero-cta-link">SHOP ACTIVEWEAR</a>
+        </div>
+      </section>
+
+      <!-- The Active Lifestyle Edit Carousel -->
+      <section class="edit-section" aria-labelledby="activeEditHeading">
+        <div class="edit-header">
+          <h2 class="edit-title" id="activeEditHeading">MBEDZI MADE COLLECTIONS</h2>
+          <p class="edit-subtitle">MBEDZI MADE BRINGS TOGETHER COORDINATED ACTIVEWEAR SETS AND EVERYDAY PERFORMANCE ESSENTIALS DESIGNED FOR COMFORT, MOVEMENT, AND STYLE ACROSS WOMEN'S AND MEN'S COLLECTIONS.</p>
+        </div>
+
+        <div class="carousel-controls-row">
+          <button class="carousel-arrow" id="carouselPrevBtn" aria-label="Previous products">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+          <button class="carousel-arrow" id="carouselNextBtn" aria-label="Next products">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+
+        <div class="product-carousel-grid" id="homeCarouselGrid"></div>
+      </section>
+
+      <!-- 4-Column Editorial Feature Band -->
+      <section class="editorial-band" aria-label="Sets and Active Highlights">
+        <div class="editorial-grid">
+          <!-- Col 1: Explore Sets -->
+          <div class="editorial-text-col">
+            <a href="#shop?cat=sets" data-route="shop" data-cat="sets" class="editorial-top-link">EXPLORE SETS</a>
+            <div class="editorial-mid-figure">
+              <img src="images09.jpg" alt="Pleat set limited release" onerror="this.parentElement.classList.add('media-fallback')" />
+            </div>
+            <p class="editorial-caption">CORE, FLOW, PLEAT, POWER &amp; SEAMLESS SCRUNCH SETS.</p>
+          </div>
+
+          <!-- Col 2: Large Set Portrait -->
+          <div class="editorial-photo-col" onclick="navigateTo('product', { id: 'flow-set' })">
+            <img src="images10.jpg" alt="Flow set activewear" onerror="this.parentElement.classList.add('media-fallback')" />
+          </div>
+
+          <!-- Col 3: View New & Limited Drops -->
+          <div class="editorial-text-col">
+            <a href="#new-arrivals" data-route="new-arrivals" class="editorial-top-link">VIEW NEW &amp; LIMITED DROPS</a>
+            <div class="editorial-mid-figure">
+              <img src="images11.jpg" alt="Power set activewear" onerror="this.parentElement.classList.add('media-fallback')" />
+            </div>
+            <p class="editorial-caption">LIMITED-RUN DROPS AND COLOUR-MATCHED PIECES.</p>
+          </div>
+
+          <!-- Col 4: Seated Activewear Portrait -->
+          <div class="editorial-photo-col" onclick="navigateTo('product', { id: 'seamless-scrunch-set' })">
+            <img src="images12.jpg" alt="Seamless scrunch set" onerror="this.parentElement.classList.add('media-fallback')" />
+          </div>
+        </div>
+      </section>
+
+      <!-- What Are You Looking For? 2x2 Category Grid -->
+      <section class="category-section" aria-labelledby="lookingForHeading">
+        <h2 class="category-section-label" id="lookingForHeading">WHAT ARE YOU LOOKING FOR?</h2>
+        <div class="category-grid-2x2">
+          <a href="#shop?cat=sets" data-route="shop" data-cat="sets" class="category-tile">
+            <img src="images13.jpg" alt="Co-ord Sets" onerror="this.parentElement.classList.add('media-fallback')" />
+            <span class="category-tile-label">CO-ORD SETS</span>
+          </a>
+          <a href="#shop?cat=tops" data-route="shop" data-cat="tops" class="category-tile">
+            <img src="images14.jpg" alt="Tops & Tanks" onerror="this.parentElement.classList.add('media-fallback')" />
+            <span class="category-tile-label">TOPS &amp; TANKS</span>
+          </a>
+          <a href="#shop?cat=mens" data-route="shop" data-cat="mens" class="category-tile">
+            <img src="images15.jpg" alt="Men's Activewear" onerror="this.parentElement.classList.add('media-fallback')" />
+            <span class="category-tile-label">MEN'S ACTIVEWEAR</span>
+          </a>
+          <a href="#shop?cat=bras" data-route="shop" data-cat="bras" class="category-tile">
+            <img src="images16.jpg" alt="Sports Bras" onerror="this.parentElement.classList.add('media-fallback')" />
+            <span class="category-tile-label">SPORTS BRAS</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Studio Video & Movement Preview (Integrates video.01.mp4 cleanly) -->
+      <section class="studio-preview-strip" aria-label="Mbedzi Made Movement">
+        <div class="studio-strip-box">
+          <div class="studio-video-wrap">
+            <video src="video.01.mp4" poster="images01.jpg" controls muted playsinline preload="metadata"></video>
+          </div>
+          <div class="studio-strip-copy">
+            <span class="eyebrow-label">MBEDZI MADE</span>
+            <h2 class="section-heading-lg">ACTIVEWEAR &amp; ATHLEISURE FOR SOUTH AFRICA</h2>
+            <p class="section-body-copy">Direct-to-consumer workout and athleisure apparel for women and men, featuring coordinated sets, tops, sports bras, and shorts priced in South African Rand (ZAR).</p>
+            <a href="#shop" data-route="shop" class="btn-outline-dark">EXPLORE SETS</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ======================================================================
+         VIEW 2: SHOP / NEW ARRIVALS / SALE CATALOG
+         ====================================================================== -->
+    <div id="view-catalog" class="page-view">
+      <div class="subpage-banner">
+        <h1 id="catalogBannerTitle">SHOP ALL</h1>
+        <p id="catalogBannerDesc">COORDINATED ACTIVEWEAR SETS AND EVERYDAY PERFORMANCE ESSENTIALS FOR WOMEN AND MEN IN SOUTH AFRICA (ZAR).</p>
+      </div>
+      <div class="subpage-container">
+        <div class="catalog-toolbar">
+          <div class="filter-pills" id="catalogFilterPills">
+            <button class="filter-pill active" data-filter="all">ALL</button>
+            <button class="filter-pill" data-filter="sets">CO-ORD SETS</button>
+            <button class="filter-pill" data-filter="tops">TOPS &amp; TANKS</button>
+            <button class="filter-pill" data-filter="bras">SPORTS BRAS</button>
+            <button class="filter-pill" data-filter="shorts">SHORTS &amp; BOTTOMS</button>
+            <button class="filter-pill" data-filter="mens">MEN'S ACTIVEWEAR</button>
+          </div>
+          <select class="sort-select" id="catalogSortSelect" aria-label="Sort products">
+            <option value="featured">SORT: FEATURED</option>
+            <option value="price-asc">PRICE: LOW TO HIGH</option>
+            <option value="price-desc">PRICE: HIGH TO LOW</option>
+          </select>
+        </div>
+        <div class="catalog-grid-4" id="catalogProductGrid"></div>
+      </div>
+    </div>
+
+    <!-- ======================================================================
+         VIEW 3: PRODUCT DETAIL PAGE (PDP)
+         ====================================================================== -->
+    <div id="view-product" class="page-view">
+      <div class="subpage-container" id="pdpContainer"></div>
+    </div>
+
+    <!-- ======================================================================
+         VIEW 4: ABOUT PAGE
+         ====================================================================== -->
+    <div id="view-about" class="page-view">
+      <div class="subpage-banner">
+        <h1>ABOUT MBEDZI MADE</h1>
+        <p>DIRECT-TO-CONSUMER ACTIVEWEAR AND ATHLEISURE FOR WOMEN AND MEN IN SOUTH AFRICA.</p>
+      </div>
+      <div class="subpage-container">
+        <div class="two-col-feature">
+          <img src="images01.jpg" alt="Mbedzi Made activewear" />
+          <div>
+            <span class="eyebrow-label">COMPANY OVERVIEW</span>
+            <h2 class="section-heading-lg">MOVE WITH CONFIDENCE. WEAR MBEDZI MADE.</h2>
+            <p class="section-body-copy">Mbedzi Made is a direct-to-consumer activewear and athleisure retail brand in South Africa offering women's and men's workout/performance apparel, sets, tops, and bottoms priced in South African Rand (ZAR).</p>
+            <p class="section-body-copy">The brand features coordinated sets (Core, Flow, Pleat, Power, and Seamless scrunch sets), tops and bras (Seamless T, Flare T, Motion tank / motion Ts, Sculpt tank, Core T shirt, and Sports bra), and bottoms (Scrunchy shorts and Core short), including promotional sales and limited-run releases. Founding history, leadership details, fabric specifications, and formal services are to be confirmed.</p>
+            <a href="#shop" data-route="shop" class="btn-solid-dark">SHOP ACTIVEWEAR</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================================================================
+         VIEW 5: STUDIO & DROPS PAGE
+         ====================================================================== -->
+    <div id="view-studio" class="page-view">
+      <div class="subpage-banner">
+        <h1>DROPS &amp; CAMPAIGNS</h1>
+        <p>LIMITED-RUN RELEASES, COORDINATED SETS, AND SEASONAL PROMOTIONS FROM MBEDZI MADE.</p>
+      </div>
+      <div class="subpage-container">
+        <div class="two-col-feature">
+          <div>
+            <span class="eyebrow-label">LIMITED RELEASE</span>
+            <h2 class="section-heading-lg">PLEAT SET &amp; FLOW COLLECTIONS</h2>
+            <p class="section-body-copy">Explore limited-run drops such as the Pleat set (ONLY 10 sets available, R 699,00) alongside the Flow set (R 799,00) and Flow T shirt — Flow Set — T-Shirt Edition (R 850,00).</p>
+            <button class="btn-solid-dark" onclick="openBookingModal('Pleat Set & Flow Collections Enquiry')">ASK ABOUT SIZING &amp; ORDERS</button>
+          </div>
+          <div class="studio-video-wrap">
+            <video src="video.01.mp4" poster="images02.jpg" controls playsinline preload="metadata"></video>
+          </div>
+        </div>
+
+        <div class="two-col-feature" style="margin-bottom: 0;">
+          <div class="studio-video-wrap">
+            <video src="video.02.mp4" poster="images12.jpg" controls playsinline preload="metadata"></video>
+          </div>
+          <div>
+            <span class="eyebrow-label">ACTIVE &amp; ATHLEISURE</span>
+            <h2 class="section-heading-lg">WOMEN'S &amp; MEN'S PERFORMANCE ESSENTIALS</h2>
+            <p class="section-body-copy">Browse colour-matched sets and individual pieces across women's and men's activewear, including Core set (R 650,00), Power set (R 749,00), and Seamless scrunch set (R 650,00).</p>
+            <button class="btn-outline-dark" onclick="openBookingModal('Mbedzi Made Drop & Stock Enquiry')">ASK ABOUT SIZING &amp; ORDERS</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================================================================
+         VIEW 6: BLOG / JOURNAL PAGE
+         ====================================================================== -->
+    <div id="view-blog" class="page-view">
+      <div class="subpage-banner">
+        <h1>MBEDZI MADE UPDATES</h1>
+        <p>COLLECTIONS, LIMITED DROPS, AND ACTIVEWEAR HIGHLIGHTS.</p>
+      </div>
+      <div class="subpage-container">
+        <div class="blog-grid">
+          <article class="blog-card">
+            <img src="images02.jpg" alt="Coordinated Sets" />
+            <div class="blog-card-body">
+              <div>
+                <span class="eyebrow-label">SETS</span>
+                <h3 class="edit-title" style="font-size: 13px; margin-bottom: 8px;">FLOW SET, PLEAT SET &amp; POWER SET</h3>
+                <p class="section-body-copy" style="font-size: 12px;">Coordinated activewear sets including the Flow set (R 799,00), Pleat set with limited availability (R 699,00), and Power set (R 749,00).</p>
+              </div>
+              <a href="#shop?cat=sets" data-route="shop" data-cat="sets" class="editorial-top-link" style="align-self: flex-start;">EXPLORE SETS</a>
+            </div>
+          </article>
+
+          <article class="blog-card">
+            <img src="images12.jpg" alt="Tops and Sports Bras" />
+            <div class="blog-card-body">
+              <div>
+                <span class="eyebrow-label">TOPS &amp; BRAS</span>
+                <h3 class="edit-title" style="font-size: 13px; margin-bottom: 8px;">SEAMLESS T, FLARE T, MOTION &amp; SPORTS BRAS</h3>
+                <p class="section-body-copy" style="font-size: 12px;">Versatile workout tops and sports bras across red, blue, brown, and pleat pink options in South African Rand (ZAR).</p>
+              </div>
+              <a href="#shop?cat=tops" data-route="shop" data-cat="tops" class="editorial-top-link" style="align-self: flex-start;">SHOP TOPS</a>
+            </div>
+          </article>
+
+          <article class="blog-card">
+            <img src="images01.jpg" alt="Men's Activewear and Shorts" />
+            <div class="blog-card-body">
+              <div>
+                <span class="eyebrow-label">MEN'S &amp; BOTTOMS</span>
+                <h3 class="edit-title" style="font-size: 13px; margin-bottom: 8px;">CORE SET, CORE T SHIRT, CORE SHORT &amp; SCRUNCHY SHORTS</h3>
+                <p class="section-body-copy" style="font-size: 12px;">Men's activewear essentials and scrunchy shorts designed for training and everyday wear.</p>
+              </div>
+              <a href="#shop?cat=mens" data-route="shop" data-cat="mens" class="editorial-top-link" style="align-self: flex-start;">SHOP MEN'S</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================================================================
+         VIEW 7: CONTACT & ENQUIRY PAGE
+         ====================================================================== -->
+    <div id="view-contact" class="page-view">
+      <div class="subpage-banner">
+        <h1>CONTACT MBEDZI MADE</h1>
+        <p>ENQUIRIES ON SIZING, STOCK AVAILABILITY, COLOUR OPTIONS, AND ORDERS. OFFICIAL PHONE, EMAIL, PHYSICAL ADDRESS, AND OPERATING HOURS ARE TO BE CONFIRMED.</p>
+      </div>
+      <div class="subpage-container" style="max-width: 680px;">
+        <form id="contactForm" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="contactName">FULL NAME *</label>
+            <input type="text" id="contactName" class="form-control" required placeholder="Enter your name" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="contactEmail">EMAIL ADDRESS *</label>
+            <input type="email" id="contactEmail" class="form-control" required placeholder="you@example.com" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="contactOrder">ITEM OR ORDER REFERENCE (OPTIONAL)</label>
+            <input type="text" id="contactOrder" class="form-control" placeholder="e.g., Flow set / Pleat set" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="contactMessage">ENQUIRY *</label>
+            <textarea id="contactMessage" class="form-control" rows="5" required placeholder="Ask about sizing, stock availability, colour options, or orders..."></textarea>
+          </div>
+          <button type="submit" class="btn-solid-dark" style="width: 100%;">SEND ENQUIRY</button>
+          <p class="form-feedback" id="contactFormFeedback" role="alert"></p>
+        </form>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ========================================================================
+       SLIDE-OUT DRAWERS (CART, ACCOUNT, MOBILE NAV)
+       ======================================================================== -->
+  <div class="backdrop-overlay" id="globalBackdrop"></div>
+
+  <!-- Shopping Bag Drawer -->
+  <aside class="slide-drawer right" id="cartDrawer" aria-label="Shopping Bag">
+    <div class="drawer-header">
+      <span class="drawer-title">YOUR BAG (<span id="drawerCartCount">2</span>)</span>
+      <button class="icon-btn" id="closeCartDrawer" aria-label="Close bag">&#10005;</button>
+    </div>
+    <div class="drawer-body" id="cartItemsContainer"></div>
+    <div class="drawer-footer">
+      <div style="display:flex; justify-content:space-between; font-size:11px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:6px;">
+        <span>SUBTOTAL</span>
+        <span id="cartSubtotal">R 1 449,00</span>
+      </div>
+      <p id="freeShippingNotice" style="font-size:10px; color:var(--text-secondary); margin-bottom:14px;">Prices in South African Rand (ZAR). Delivery terms to be confirmed.</p>
+      <button class="btn-solid-dark" style="width:100%;" id="checkoutDemoBtn">PROCEED TO CHECKOUT</button>
+      <p class="form-feedback" id="checkoutNotice"></p>
+    </div>
+  </aside>
+
+  <!-- Account Drawer -->
+  <aside class="slide-drawer right" id="accountDrawer" aria-label="Account Sign In">
+    <div class="drawer-header">
+      <span class="drawer-title">ACCOUNT</span>
+      <button class="icon-btn" id="closeAccountDrawer" aria-label="Close account">&#10005;</button>
+    </div>
+    <div class="drawer-body">
+      <p class="section-body-copy" style="font-size:12px;">Sign in to view your Mbedzi Made orders and saved items.</p>
+      <form id="accountLoginForm" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="loginEmail">EMAIL ADDRESS *</label>
+          <input type="email" id="loginEmail" class="form-control" required placeholder="you@example.com" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="loginPassword">PASSWORD *</label>
+          <input type="password" id="loginPassword" class="form-control" required placeholder="••••••••" />
+        </div>
+        <button type="submit" class="btn-solid-dark" style="width:100%;">SIGN IN</button>
+        <p class="form-feedback" id="loginFeedback"></p>
+      </form>
+    </div>
+  </aside>
+
+  <!-- Mobile Navigation Drawer -->
+  <aside class="slide-drawer left" id="mobileNavDrawer" aria-label="Mobile Navigation">
+    <div class="drawer-header">
+      <span class="drawer-title">MENU</span>
+      <button class="icon-btn" id="closeMobileMenu" aria-label="Close menu">&#10005;</button>
+    </div>
+    <div class="drawer-body">
+      <form class="header-search-form" id="mobileSearchForm" style="display:flex; width:100%; height:36px; margin-bottom:22px;">
+        <input type="search" class="header-search-input" id="mobileSearchInput" placeholder="Search Mbedzi Made" />
+        <button type="submit" class="icon-btn" aria-label="Search">&#8594;</button>
+      </form>
+      <ul style="display:flex; flex-direction:column; gap:16px;">
+        <li><a href="#home" data-route="home" class="nav-link">HOME</a></li>
+        <li><a href="#new-arrivals" data-route="new-arrivals" class="nav-link">NEW ARRIVALS</a></li>
+        <li><a href="#shop" data-route="shop" class="nav-link">SHOP ALL</a></li>
+        <li><a href="#sale" data-route="sale" class="nav-link sale-link">SALE</a></li>
+        <li><a href="#about" data-route="about" class="nav-link">ABOUT</a></li>
+        <li><a href="#studio" data-route="studio" class="nav-link">STUDIO IVL</a></li>
+        <li><a href="#blog" data-route="blog" class="nav-link">BLOG</a></li>
+        <li><a href="#contact" data-route="contact" class="nav-link">CONTACT</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <!-- ========================================================================
+       FOOTER & MANDATORY CREDIT
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="footer-main">
+      <div>
+        <h3 class="footer-heading">MBEDZI MADE</h3>
+        <p class="footer-desc">South African activewear and athleisure brand offering women's and men's workout apparel, sets, tops, and bottoms priced in ZAR.</p>
+        <form class="newsletter-form" id="newsletterForm" novalidate>
+          <input type="email" id="newsletterEmail" placeholder="Enter your email" required aria-label="Email for newsletter" />
+          <button type="submit">JOIN</button>
+        </form>
+        <p class="form-feedback" id="newsletterFeedback"></p>
+      </div>
+
+      <div>
+        <h3 class="footer-heading">SHOP</h3>
+        <ul class="footer-links">
+          <li><a href="#new-arrivals" data-route="new-arrivals">New Arrivals</a></li>
+          <li><a href="#shop?cat=sets" data-route="shop" data-cat="sets">Co-ord Sets</a></li>
+          <li><a href="#shop?cat=tops" data-route="shop" data-cat="tops">Tops &amp; Tanks</a></li>
+          <li><a href="#shop?cat=bras" data-route="shop" data-cat="bras">Sports Bras</a></li>
+          <li><a href="#shop?cat=shorts" data-route="shop" data-cat="shorts">Shorts &amp; Bottoms</a></li>
+          <li><a href="#shop?cat=mens" data-route="shop" data-cat="mens">Men's Activewear</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="footer-heading">BRAND</h3>
+        <ul class="footer-links">
+          <li><a href="#about" data-route="about">About Mbedzi Made</a></li>
+          <li><a href="#studio" data-route="studio">Drops &amp; Campaigns</a></li>
+          <li><a href="#blog" data-route="blog">Updates</a></li>
+          <li><a href="#sale" data-route="sale">Sale</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="footer-heading">CONTACT &amp; POLICIES</h3>
+        <ul class="footer-links">
+          <li><a href="#contact" data-route="contact">Contact Us</a></li>
+          <li><a href="#contact" data-route="contact">Sizing &amp; Stock Enquiries</a></li>
+          <li><a href="#contact" data-route="contact">Shipping &amp; Returns (TBC)</a></li>
+          <li><a href="#contact" data-route="contact">Privacy &amp; Terms (TBC)</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; 2026 Mbedzi Made (mbedzi made). South Africa.</span>
+      <span>Contact email, phone/WhatsApp, address &amp; operating hours to be confirmed.</span>
+    </div>
+
+    <!-- MANDATORY FOOTER CREDIT -->
+    <div class="footer-credit-bar">
+      <a href="https://palexdigital.pages.dev/" target="_blank" rel="noopener noreferrer" class="footer-credit-link">Developed By paléXdigital</a>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       VANILLA JAVASCRIPT APPLICATION LOGIC
+       ======================================================================== -->
+  <script>
+    /* ------------------------------------------------------------------------
+       1. PRODUCT CATALOG DATA (CONFIRMED MBEDZI MADE ITEMS & ZAR PRICING)
+       ------------------------------------------------------------------------ */
+    const PRODUCTS = [
+      {
+        id: 'core-set-mens',
+        fabric: "MEN'S ACTIVEWEAR SET",
+        name: 'CORE SET',
+        price: 650.00,
+        category: 'mens',
+        isNew: true,
+        isSale: false,
+        image: 'images03.jpg',
+        altImage: 'images01.jpg',
+        description: "Built for movement and comfort in a coordinated men's activewear set (R 650,00). Additional sizing and fabric details to be confirmed.",
+        swatches: [
+          { name: 'Core Shade', hex: '#d7cfc2', img: 'images03.jpg' },
+          { name: 'Dark Shade', hex: '#181818', img: 'images09.jpg' }
+        ]
+      },
+      {
+        id: 'pleat-set',
+        fabric: 'ONLY 10 SETS AVAILABLE',
+        name: 'PLEAT SET',
+        price: 699.00,
+        category: 'sets',
+        isNew: true,
+        isSale: false,
+        image: 'images04.jpg',
+        altImage: 'images02.jpg',
+        description: 'Limited-release activewear set ("ONLY 10 sets available" noted in listing; R 699,00). Additional sizing and fabric details to be confirmed.',
+        swatches: [
+          { name: 'Pleat Pink', hex: '#e8b4be', img: 'images04.jpg' },
+          { name: 'Navy', hex: '#333a4e', img: 'images06.jpg' }
+        ]
+      },
+      {
+        id: 'flow-set',
+        fabric: 'ACTIVEWEAR SET',
+        name: 'FLOW SET',
+        price: 799.00,
+        category: 'sets',
+        isNew: true,
+        isSale: false,
+        image: 'images05.jpg',
+        altImage: 'images10.jpg',
+        description: 'Designed for fluid movement, featuring a sports bra and matching piece in the Flow set (R 799,00). Additional sizing and fabric details to be confirmed.',
+        swatches: [
+          { name: 'Flow Black', hex: '#141414', img: 'images05.jpg' }
+        ]
+      },
+      {
+        id: 'flow-t-shirt',
+        fabric: 'FLOW SET — T-SHIRT EDITION',
+        name: 'FLOW T SHIRT',
+        price: 850.00,
+        category: 'sets',
+        isNew: true,
+        isSale: false,
+        image: 'images06.jpg',
+        altImage: 'images10.jpg',
+        description: 'Flow Set — T-Shirt Edition activewear set (R 850,00). Additional sizing and fabric details to be confirmed.',
+        swatches: [
+          { name: 'Navy', hex: '#333a4e', img: 'images06.jpg' },
+          { name: 'Sand', hex: '#cfc7b8', img: 'images04.jpg' }
+        ]
+      },
+      {
+        id: 'seamless-scrunch-set',
+        fabric: 'CO-ORD SET',
+        name: 'SEAMLESS SCRUNCH SET',
+        price: 650.00,
+        category: 'sets',
+        isNew: true,
+        isSale: false,
+        image: 'images07.jpg',
+        altImage: 'images12.jpg',
+        description: 'Coordinated seamless scrunch set (R 650,00). Additional sizing and fabric details to be confirmed.',
+        swatches: [
+          { name: 'Cream', hex: '#ded7ca', img: 'images07.jpg' },
+          { name: 'Mocha', hex: '#4a322b', img: 'images12.jpg' }
+        ]
+      },
+      {
+        id: 'power-set',
+        fabric: 'CO-ORD SET',
+        name: 'POWER SET',
+        price: 749.00,
+        category: 'sets',
+        isNew: true,
+        isSale: false,
+        image: 'images08.jpg',
+        altImage: 'images11.jpg',
+        description: 'Workout set crafted for training sessions (R 749,00). Additional sizing and fabric details to be confirmed.',
+        swatches: [
+          { name: 'Power Red', hex: '#5e1924', img: 'images08.jpg' },
+          { name: 'Charcoal', hex: '#3a3b3d', img: 'images05.jpg' }
+        ]
+      },
+      {
+        id: 'seamless-t',
+        fabric: 'TOP',
+        name: 'SEAMLESS T',
+        price: 350.00,
+        wasPrice: 390.00,
+        category: 'tops',
+        isNew: false,
+        isSale: true,
+        image: 'images14.jpg',
+        altImage: 'images06.jpg',
+        description: 'Seamless T priced at R 350,00 (was R 390,00). Additional sizing and fabric details to be confirmed.',
+        swatches: [
+          { name: 'Navy', hex: '#333a4e', img: 'images14.jpg' },
+          { name: 'Black', hex: '#141414', img: 'images16.jpg' }
+        ]
+      },
+      {
+        id: 'flare-t',
+        fabric: 'TOP',
+        name: 'FLARE T',
+        price: 390.00,
+        category: 'tops',
+        isNew: false,
+        isSale: false,
+        image: 'images13.jpg',
+        altImage: 'images08.jpg',
+        description: 'Flare T priced at R 390,00. Additional sizing and fabric details to be confirmed.',
+        swatches: [
+          { name: 'Grey', hex: '#a8a9ad', img: 'images13.jpg' }
+        ]
+      },
+      {
+        id: 'motion-tank-t',
+        fabric: 'RED / BLUE / BROWN OPTIONS',
+        name: 'MOTION TANK / MOTION TS',
+        price: 369.00,
+        wasPrice: 370.00,
+        category: 'tops',
+        isNew: false,
+        isSale: true,
+        image: 'images11.jpg',
+        altImage: 'images07.jpg',
+        description: 'Motion tank / motion Ts at R 369,00 (was R 370,00; colour notes in listing show red motion R 380, blue motion R 370, brown motion R 390).',
+        swatches: [
+          { name: 'Red Motion', hex: '#5e1924', img: 'images11.jpg' },
+          { name: 'Blue Motion', hex: '#333a4e', img: 'images06.jpg' },
+          { name: 'Brown Motion', hex: '#4a322b', img: 'images12.jpg' }
+        ]
+      },
+      {
+        id: 'sculpt-tank',
+        fabric: 'TOP',
+        name: 'SCULPT TANK',
+        price: 380.00,
+        category: 'tops',
+        isNew: false,
+        isSale: false,
+        image: 'images12.jpg',
+        altImage: 'images07.jpg',
+        description: 'Sculpt tank priced at R 380,00. Additional sizing and fabric details to be confirmed.',
+        swatches: [
+          { name: 'Cream / Mocha', hex: '#cfc7b8', img: 'images12.jpg' }
+        ]
+      },
+      {
+        id: 'core-t-shirt-mens',
+        fabric: "MEN'S PERFORMANCE T-SHIRT",
+        name: 'CORE T SHIRT',
+        price: 349.00,
+        wasPrice: 350.00,
+        category: 'mens',
+        isNew: false,
+        isSale: true,
+        image: 'images15.jpg',
+        altImage: 'images05.jpg',
+        description: "Men's performance T-shirt priced at R 349,00 (was R 350,00). Additional sizing and fabric details to be confirmed.",
+        swatches: [
+          { name: 'Black', hex: '#141414', img: 'images15.jpg' }
+        ]
+      },
+      {
+        id: 'scrunchy-shorts',
+        fabric: 'BOTTOMS',
+        name: 'SCRUNCHY SHORTS.',
+        price: 350.00,
+        wasPrice: 430.00,
+        category: 'shorts',
+        isNew: false,
+        isSale: true,
+        image: 'images16.jpg',
+        altImage: 'images14.jpg',
+        description: 'Scrunchy shorts. priced at R 350,00 (was R 430,00). Additional sizing and fabric details to be confirmed.',
+        swatches: [
+          { name: 'Black', hex: '#141414', img: 'images16.jpg' },
+          { name: 'Navy', hex: '#333a4e', img: 'images14.jpg' }
+        ]
+      },
+      {
+        id: 'core-short-mens',
+        fabric: "MEN'S PERFORMANCE SHORTS",
+        name: 'CORE SHORT',
+        price: 350.00,
+        wasPrice: 380.00,
+        category: 'mens',
+        isNew: false,
+        isSale: true,
+        image: 'images09.jpg',
+        altImage: 'images03.jpg',
+        description: "Men's performance shorts priced at R 350,00 (was R 380,00). Additional sizing and fabric details to be confirmed.",
+        swatches: [
+          { name: 'Black', hex: '#181818', img: 'images09.jpg' }
+        ]
+      },
+      {
+        id: 'sports-bra',
+        fabric: 'POWER RED / PLEAT PINK / BLUE MOTION',
+        name: 'SPORTS BRA',
+        price: 380.00,
+        wasPrice: 490.00,
+        category: 'bras',
+        isNew: false,
+        isSale: true,
+        image: 'images16.jpg',
+        altImage: 'images14.jpg',
+        description: 'Sports bra (R 380,00, was R 490,00; sale pricing note lists power red R 350, pleat pink R 360, blue motion).',
+        swatches: [
+          { name: 'Blue Motion', hex: '#333a4e', img: 'images14.jpg' },
+          { name: 'Power Red', hex: '#5e1924', img: 'images16.jpg' },
+          { name: 'Pleat Pink', hex: '#e8b4be', img: 'images04.jpg' }
+        ]
+      }
+    ];
+
+    function formatZar(amount) {
+      const fixed = Number(amount).toFixed(2).replace('.', ',');
+      const [intPart, decPart] = fixed.split(',');
+      const withSpaces = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+      return `R ${withSpaces},${decPart}`;
+    }
+
+    /* ------------------------------------------------------------------------
+       2. APPLICATION STATE
+       ------------------------------------------------------------------------ */
+    const state = {
+      carouselOffset: 0,
+      catalogFilter: 'all',
+      catalogSort: 'featured',
+      searchQuery: '',
+      cart: [
+        { id: 'flow-set', name: 'FLOW SET', color: 'Flow Black', size: 'S', price: 799.00, qty: 1, image: 'images05.jpg' },
+        { id: 'core-set-mens', name: 'CORE SET', color: 'Core Shade', size: 'S', price: 650.00, qty: 1, image: 'images03.jpg' }
+      ]
+    };
+
+    /* ------------------------------------------------------------------------
+       3. PRODUCT CARD RENDERER & SWATCH INTERACTION
+       ------------------------------------------------------------------------ */
+    function createProductCardHTML(product, isSaleView = false) {
+      const showWas = (isSaleView || product.isSale) && product.wasPrice;
+      const displayPrice = showWas
+        ? `<span style="text-decoration:line-through; color:#999; margin-right:6px;">${formatZar(product.wasPrice)}</span><span style="color:#6b2424;">${formatZar(product.price)}</span>`
+        : `${formatZar(product.price)}`;
+
+      const swatchesHTML = product.swatches.map((s, idx) => `
+        <button
+          type="button"
+          class="swatch-dot ${idx === 0 ? 'active' : ''}"
+          style="background-color:${s.hex};"
+          title="${s.name}"
+          aria-label="Select ${s.name}"
+          onclick="event.stopPropagation(); switchCardSwatch(this, '${product.id}', '${s.img}')"
+        ></button>
+      `).join('');
+
+      return `
+        <article class="product-card" data-product-id="${product.id}">
+          <div class="product-img-wrap" onclick="navigateTo('product', { id: '${product.id}' })">
+            <img src="${product.image}" alt="${product.name}" loading="lazy" onerror="this.parentElement.classList.add('media-fallback')" />
+            <button
+              type="button"
+              class="quick-add-overlay"
+              onclick="event.stopPropagation(); quickAddToCart('${product.id}')"
+            >+ QUICK ADD (S)</button>
+          </div>
+          <span class="product-fabric-tag">${product.fabric}</span>
+          <h3 class="product-name" onclick="navigateTo('product', { id: '${product.id}' })">${product.name}</h3>
+          <div class="product-price">${displayPrice}</div>
+          <div class="product-swatches">${swatchesHTML}</div>
+        </article>
+      `;
+    }
+
+    function switchCardSwatch(btn, productId, imgSrc) {
+      const card = btn.closest('.product-card');
+      if (!card) return;
+      card.querySelectorAll('.swatch-dot').forEach(dot => dot.classList.remove('active'));
+      btn.classList.add('active');
+      const img = card.querySelector('.product-img-wrap img');
+      if (img) img.src = imgSrc;
+    }
+
+    /* ------------------------------------------------------------------------
+       4. HOMEPAGE CAROUSEL
+       ------------------------------------------------------------------------ */
+    function renderHomeCarousel() {
+      const grid = document.getElementById('homeCarouselGrid');
+      const prevBtn = document.getElementById('carouselPrevBtn');
+      const nextBtn = document.getElementById('carouselNextBtn');
+      if (!grid) return;
+
+      const visibleCount = 6;
+      const maxOffset = Math.max(0, PRODUCTS.length - visibleCount);
+      state.carouselOffset = Math.min(Math.max(0, state.carouselOffset), maxOffset);
+
+      const slice = PRODUCTS.slice(state.carouselOffset, state.carouselOffset + visibleCount);
+      grid.innerHTML = slice.map(p => createProductCardHTML(p)).join('');
+
+      prevBtn.disabled = state.carouselOffset === 0;
+      nextBtn.disabled = state.carouselOffset >= maxOffset;
+    }
+
+    document.getElementById('carouselPrevBtn').addEventListener('click', () => {
+      state.carouselOffset -= 1;
+      renderHomeCarousel();
+    });
+
+    document.getElementById('carouselNextBtn').addEventListener('click', () => {
+      state.carouselOffset += 1;
+      renderHomeCarousel();
+    });
+
+    /* ------------------------------------------------------------------------
+       5. CATALOG PAGE RENDERING & FILTERING
+       ------------------------------------------------------------------------ */
+    function renderCatalog(mode = 'shop') {
+      const grid = document.getElementById('catalogProductGrid');
+      const titleEl = document.getElementById('catalogBannerTitle');
+      const descEl = document.getElementById('catalogBannerDesc');
+
+      if (mode === 'new-arrivals') {
+        titleEl.textContent = 'NEW ARRIVALS';
+        descEl.textContent = 'MBEDZI MADE SETS AND LIMITED DROPS FOR MEN AND WOMEN (ZAR).';
+      } else if (mode === 'sale') {
+        titleEl.textContent = 'SALE';
+        descEl.textContent = 'PROMOTIONAL AND MARKED-DOWN ITEMS IN SOUTH AFRICAN RAND (ZAR).';
+      } else {
+        titleEl.textContent = state.searchQuery ? `SEARCH: "${state.searchQuery.toUpperCase()}"` : 'SHOP ALL';
+        descEl.textContent = 'COORDINATED ACTIVEWEAR SETS AND EVERYDAY PERFORMANCE ESSENTIALS FOR WOMEN AND MEN IN SOUTH AFRICA (ZAR).';
+      }
+
+      document.querySelectorAll('#catalogFilterPills .filter-pill').forEach(pill => {
+        pill.classList.toggle('active', pill.dataset.filter === state.catalogFilter);
+      });
+
+      let list = [...PRODUCTS];
+
+      if (mode === 'new-arrivals') {
+        list = list.filter(p => p.isNew);
+      } else if (mode === 'sale') {
+        list = list.filter(p => p.isSale);
+      }
+
+      if (state.catalogFilter !== 'all') {
+        list = list.filter(p => p.category === state.catalogFilter);
+      }
+
+      if (state.searchQuery) {
+        const q = state.searchQuery.toLowerCase();
+        list = list.filter(p =>
+          p.name.toLowerCase().includes(q) ||
+          p.fabric.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q)
+        );
+      }
+
+      if (state.catalogSort === 'price-asc') {
+        list.sort((a, b) => a.price - b.price);
+      } else if (state.catalogSort === 'price-desc') {
+        list.sort((a, b) => b.price - a.price);
+      }
+
+      if (list.length === 0) {
+        grid.innerHTML = `<p style="grid-column:1/-1; text-align:center; padding:48px 0; font-size:12px; color:var(--text-secondary);">No items matched your current filter. <button style="text-decoration:underline; font-weight:600;" onclick="resetCatalogFilters()">Reset filters</button></p>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(p => createProductCardHTML(p, mode === 'sale')).join('');
+    }
+
+    function resetCatalogFilters() {
+      state.catalogFilter = 'all';
+      state.searchQuery = '';
+      document.getElementById('headerSearchInput').value = '';
+      renderCatalog('shop');
+    }
+
+    document.getElementById('catalogFilterPills').addEventListener('click', (e) => {
+      const pill = e.target.closest('.filter-pill');
+      if (!pill) return;
+      state.catalogFilter = pill.dataset.filter;
+      renderCatalog(currentRouteMode);
+    });
+
+    document.getElementById('catalogSortSelect').addEventListener('change', (e) => {
+      state.catalogSort = e.target.value;
+      renderCatalog(currentRouteMode);
+    });
+
+    /* ------------------------------------------------------------------------
+       6. PRODUCT DETAIL PAGE (PDP)
+       ------------------------------------------------------------------------ */
+    let selectedPdpSize = 'S';
+    let selectedPdpColor = '';
+
+    function renderProductDetail(productId) {
+      const product = PRODUCTS.find(p => p.id === productId) || PRODUCTS[0];
+      selectedPdpSize = 'S';
+      selectedPdpColor = product.swatches[0].name;
+
+      const container = document.getElementById('pdpContainer');
+      const sizes = ['XXS', 'XS', 'S', 'M', 'L', 'XL'];
+
+      container.innerHTML = `
+        <div style="margin-bottom:22px; font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-muted);">
+          <a href="#home" data-route="home">HOME</a> / <a href="#shop" data-route="shop">SHOP</a> / <span style="color:var(--text-primary);">${product.name}</span>
+        </div>
+        <div class="pdp-grid">
+          <div class="pdp-gallery">
+            <div class="pdp-thumbs">
+              <div class="pdp-thumb active" onclick="setPdpMainImg('${product.image}', this)">
+                <img src="${product.image}" alt="${product.name} Front" />
+              </div>
+              <div class="pdp-thumb" onclick="setPdpMainImg('${product.altImage}', this)">
+                <img src="${product.altImage}" alt="${product.name} Editorial" />
+              </div>
+            </div>
+            <div class="pdp-main-img">
+              <img id="pdpMainImageEl" src="${product.image}" alt="${product.name}" />
+            </div>
+          </div>
+
+          <div class="pdp-info">
+            <span class="eyebrow-label">${product.fabric}</span>
+            <h1 class="section-heading-lg" style="margin-bottom:8px;">${product.name}</h1>
+            <p style="font-size:14px; font-weight:500; margin-bottom:20px;">${formatZar(product.price)}</p>
+
+            <div style="font-size:10px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:8px;">
+              COLOUR: <span id="pdpColorName" style="font-weight:400;">${selectedPdpColor}</span>
+            </div>
+            <div class="product-swatches" style="margin-bottom:22px;">
+              ${product.swatches.map((s, idx) => `
+                <button
+                  type="button"
+                  class="swatch-dot ${idx === 0 ? 'active' : ''}"
+                  style="width:18px; height:18px; background:${s.hex};"
+                  onclick="selectPdpColor(this, '${s.name}', '${s.img}')"
+                  aria-label="${s.name}"
+                ></button>
+              `).join('')}
+            </div>
+
+            <div style="display:flex; justify-content:space-between; font-size:10px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase;">
+              <span>SIZE (TBC): <span id="pdpSizeName" style="font-weight:400;">S</span></span>
+              <span style="text-decoration:underline; cursor:pointer; font-weight:400;" onclick="alert('Available sizes and exact size chart to be confirmed with Mbedzi Made.')">SIZE GUIDE (TBC)</span>
+            </div>
+            <div class="size-grid">
+              ${sizes.map(sz => `
+                <button type="button" class="size-btn ${sz === 'S' ? 'active' : ''}" onclick="selectPdpSize(this, '${sz}')">${sz}</button>
+              `).join('')}
+            </div>
+
+            <button
+              type="button"
+              class="btn-solid-dark"
+              style="width:100%; margin-bottom:26px;"
+              onclick="addToCartFromPdp('${product.id}')"
+            >ADD TO BAG — ${formatZar(product.price)}</button>
+
+            <p class="section-body-copy" style="font-size:12.5px;">${product.description}</p>
+
+            <div class="accordion-item open">
+              <button type="button" class="accordion-header" onclick="this.parentElement.classList.toggle('open')">
+                <span>FABRIC &amp; CARE (TO BE CONFIRMED)</span><span>+</span>
+              </button>
+              <div class="accordion-body">
+                Exact fabric blends, stock counts, and care instructions for Mbedzi Made garments are to be confirmed.
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button type="button" class="accordion-header" onclick="this.parentElement.classList.toggle('open')">
+                <span>DELIVERY &amp; RETURNS (TO BE CONFIRMED)</span><span>+</span>
+              </button>
+              <div class="accordion-body">
+                Geographic delivery zones, shipping rates, and return/exchange terms in South Africa are to be confirmed.
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function setPdpMainImg(src, thumbEl) {
+      document.getElementById('pdpMainImageEl').src = src;
+      document.querySelectorAll('.pdp-thumb').forEach(t => t.classList.remove('active'));
+      thumbEl.classList.add('active');
+    }
+
+    function selectPdpColor(btn, name, imgSrc) {
+      selectedPdpColor = name;
+      document.getElementById('pdpColorName').textContent = name;
+      document.getElementById('pdpMainImageEl').src = imgSrc;
+      btn.parentElement.querySelectorAll('.swatch-dot').forEach(d => d.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function selectPdpSize(btn, size) {
+      selectedPdpSize = size;
+      document.getElementById('pdpSizeName').textContent = size;
+      btn.parentElement.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    /* ------------------------------------------------------------------------
+       7. SHOPPING BAG & DRAWER MANAGEMENT
+       ------------------------------------------------------------------------ */
+    function renderCart() {
+      const container = document.getElementById('cartItemsContainer');
+      const badge = document.getElementById('cartCountBadge');
+      const drawerCount = document.getElementById('drawerCartCount');
+      const subtotalEl = document.getElementById('cartSubtotal');
+      const shippingNotice = document.getElementById('freeShippingNotice');
+
+      const totalQty = state.cart.reduce((sum, item) => sum + item.qty, 0);
+      const subtotal = state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      badge.textContent = totalQty;
+      drawerCount.textContent = totalQty;
+      subtotalEl.textContent = formatZar(subtotal);
+      shippingNotice.textContent = 'Priced in ZAR. Delivery zones and shipping terms to be confirmed.';
+
+      if (state.cart.length === 0) {
+        container.innerHTML = `<p style="text-align:center; padding:40px 0; font-size:12px; color:var(--text-secondary);">Your bag is currently empty.</p>`;
+        return;
+      }
+
+      container.innerHTML = state.cart.map((item, idx) => `
+        <div class="cart-item-row">
+          <img src="${item.image}" alt="${item.name}" />
+          <div>
+            <div style="display:flex; justify-content:space-between; gap:8px; margin-bottom:4px;">
+              <span style="font-size:10px; font-weight:600; letter-spacing:0.05em; text-transform:uppercase;">${item.name}</span>
+              <span style="font-size:10.5px;">${formatZar(item.price * item.qty)}</span>
+            </div>
+            <div style="font-size:10px; color:var(--text-secondary); margin-bottom:10px;">${item.color} / Size ${item.size}</div>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <div class="qty-stepper">
+                <button type="button" onclick="updateCartQty(${idx}, -1)" aria-label="Decrease quantity">-</button>
+                <span>${item.qty}</span>
+                <button type="button" onclick="updateCartQty(${idx}, 1)" aria-label="Increase quantity">+</button>
+              </div>
+              <button type="button" style="font-size:9.5px; text-decoration:underline; color:var(--text-muted);" onclick="removeCartItem(${idx})">Remove</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function quickAddToCart(productId) {
+      const p = PRODUCTS.find(item => item.id === productId);
+      if (!p) return;
+      addItemToCart(p, p.swatches[0].name, 'S', p.image);
+      openDrawer('cartDrawer');
+    }
+
+    function addToCartFromPdp(productId) {
+      const p = PRODUCTS.find(item => item.id === productId);
+      if (!p) return;
+      const swatchObj = p.swatches.find(s => s.name === selectedPdpColor) || p.swatches[0];
+      addItemToCart(p, swatchObj.name, selectedPdpSize, swatchObj.img);
+      openDrawer('cartDrawer');
+    }
+
+    function addItemToCart(product, color, size, image) {
+      const existing = state.cart.find(i => i.id === product.id && i.color === color && i.size === size);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({
+          id: product.id,
+          name: product.name,
+          color,
+          size,
+          price: product.price,
+          qty: 1,
+          image
+        });
+      }
+      renderCart();
+    }
+
+    function updateCartQty(index, delta) {
+      if (!state.cart[index]) return;
+      state.cart[index].qty += delta;
+      if (state.cart[index].qty <= 0) {
+        state.cart.splice(index, 1);
+      }
+      renderCart();
+    }
+
+    function removeCartItem(index) {
+      state.cart.splice(index, 1);
+      renderCart();
+    }
+
+    /* Drawer Controls */
+    const backdrop = document.getElementById('globalBackdrop');
+    function openDrawer(drawerId) {
+      closeAllDrawers();
+      document.getElementById(drawerId).classList.add('open');
+      backdrop.classList.add('active');
+    }
+
+    function closeAllDrawers() {
+      document.querySelectorAll('.slide-drawer').forEach(d => d.classList.remove('open'));
+      backdrop.classList.remove('active');
+    }
+
+    document.getElementById('openCartDrawer').addEventListener('click', () => openDrawer('cartDrawer'));
+    document.getElementById('closeCartDrawer').addEventListener('click', closeAllDrawers);
+    document.getElementById('openAccountDrawer').addEventListener('click', () => openDrawer('accountDrawer'));
+    document.getElementById('closeAccountDrawer').addEventListener('click', closeAllDrawers);
+    document.getElementById('openMobileMenu').addEventListener('click', () => openDrawer('mobileNavDrawer'));
+    document.getElementById('closeMobileMenu').addEventListener('click', closeAllDrawers);
+    backdrop.addEventListener('click', closeAllDrawers);
+
+    /* ------------------------------------------------------------------------
+       8. HASH ROUTER & BROWSER HISTORY SUPPORT
+       ------------------------------------------------------------------------ */
+    let currentRouteMode = 'home';
+
+    function navigateTo(route, params = {}, updateHash = true) {
+      closeAllDrawers();
+      currentRouteMode = route;
+
+      if (updateHash) {
+        let hashStr = `#${route}`;
+        if (params.cat) hashStr += `?cat=${encodeURIComponent(params.cat)}`;
+        if (params.id) hashStr += `?id=${encodeURIComponent(params.id)}`;
+        window.history.pushState({ route, params }, '', hashStr);
+      }
+
+      document.querySelectorAll('.page-view').forEach(v => v.classList.remove('active'));
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.classList.toggle('active', link.dataset.route === route);
+      });
+
+      if (route === 'home') {
+        document.getElementById('view-home').classList.add('active');
+        renderHomeCarousel();
+      } else if (route === 'shop' || route === 'new-arrivals' || route === 'sale') {
+        if (params.cat) state.catalogFilter = params.cat;
+        else if (!params.keepFilter) state.catalogFilter = 'all';
+        document.getElementById('view-catalog').classList.add('active');
+        renderCatalog(route);
+      } else if (route === 'product') {
+        document.getElementById('view-product').classList.add('active');
+        renderProductDetail(params.id || PRODUCTS[0].id);
+      } else if (route === 'about') {
+        document.getElementById('view-about').classList.add('active');
+      } else if (route === 'studio') {
+        document.getElementById('view-studio').classList.add('active');
+      } else if (route === 'blog') {
+        document.getElementById('view-blog').classList.add('active');
+      } else if (route === 'contact') {
+        document.getElementById('view-contact').classList.add('active');
+      } else {
+        document.getElementById('view-home').classList.add('active');
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function handleHashChange() {
+      const raw = window.location.hash.replace(/^#/, '');
+      if (!raw) {
+        navigateTo('home', {}, false);
+        return;
+      }
+      const [routePart, queryPart] = raw.split('?');
+      const params = {};
+      if (queryPart) {
+        new URLSearchParams(queryPart).forEach((val, key) => {
+          params[key] = val;
+        });
+      }
+      navigateTo(routePart || 'home', params, false);
+    }
+
+    document.addEventListener('click', (e) => {
+      const routeLink = e.target.closest('[data-route]');
+      if (!routeLink) return;
+      e.preventDefault();
+      const route = routeLink.dataset.route;
+      const params = {};
+      if (routeLink.dataset.cat) params.cat = routeLink.dataset.cat;
+      navigateTo(route, params, true);
+    });
+
+    window.addEventListener('popstate', handleHashChange);
+
+    /* ------------------------------------------------------------------------
+       9. FORMS, SEARCH & INTERACTIVE FEEDBACK
+       ------------------------------------------------------------------------ */
+    document.getElementById('headerSearchForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      state.searchQuery = document.getElementById('headerSearchInput').value.trim();
+      navigateTo('shop', {}, true);
+    });
+
+    document.getElementById('mobileSearchForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      state.searchQuery = document.getElementById('mobileSearchInput').value.trim();
+      navigateTo('shop', {}, true);
+    });
+
+    document.getElementById('newsletterForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('newsletterEmail');
+      const fb = document.getElementById('newsletterFeedback');
+      const val = input.value.trim();
+      if (!val || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+        fb.className = 'form-feedback error';
+        fb.textContent = 'Please enter a valid email address.';
+        return;
+      }
+      fb.className = 'form-feedback success';
+      fb.textContent = 'Subscribed to Mbedzi Made updates.';
+      input.value = '';
+    });
+
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('contactName').value.trim();
+      const email = document.getElementById('contactEmail').value.trim();
+      const msg = document.getElementById('contactMessage').value.trim();
+      const fb = document.getElementById('contactFormFeedback');
+
+      if (!name || !email || !msg || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        fb.className = 'form-feedback error';
+        fb.textContent = 'Please complete all required fields with a valid email address.';
+        return;
+      }
+      fb.className = 'form-feedback success';
+      fb.textContent = 'Thank you. Your enquiry has been recorded (official Mbedzi Made contact channels to be confirmed).';
+      e.target.reset();
+    });
+
+    document.getElementById('accountLoginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim();
+      const pass = document.getElementById('loginPassword').value.trim();
+      const fb = document.getElementById('loginFeedback');
+
+      if (!email || !pass || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        fb.className = 'form-feedback error';
+        fb.textContent = 'Please enter a valid email and password.';
+        return;
+      }
+      fb.className = 'form-feedback success';
+      fb.textContent = 'Signed in (static preview — connect your storefront authentication provider for live customer accounts).';
+    });
+
+    document.getElementById('checkoutDemoBtn').addEventListener('click', () => {
+      const notice = document.getElementById('checkoutNotice');
+      notice.className = 'form-feedback success';
+      notice.textContent = 'Checkout flow to be confirmed with Mbedzi Made (online payments vs. enquiry/order requests).';
+    });
+
+    function openBookingModal(topic) {
+      alert(`${topic}: Official Mbedzi Made contact/WhatsApp channel to be confirmed.`);
+    }
+
+    /* ------------------------------------------------------------------------
+       10. INITIALIZATION
+       ------------------------------------------------------------------------ */
+    renderHomeCarousel();
+    renderCart();
+    handleHashChange();
+  </script>
+</body>
+</html>
